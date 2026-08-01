@@ -1,0 +1,1067 @@
+# Portfolio Design Blueprint
+
+## 1. Core concept: **The Living Ledger**
+
+The portfolio should feel like a modern financial ledger transformed into an editorial website.
+
+It will not be a sequence of rounded cards. Instead, the whole website will behave like one continuous document made from:
+
+* Strong typographic compositions
+* Ledger-style horizontal rules
+* Structured columns
+* Large numerical markers
+* Full-width background transitions
+* Expandable rows rather than cards
+* Dates and figures aligned like financial statements
+* Subtle motion that communicates progression
+
+The experience should feel professional, precise and trustworthy, but not like a bank website or a traditional résumé template.
+
+### Brand statement
+
+**Financial clarity. Reliable systems. Decisions built on accurate information.**
+
+### Supporting positioning
+
+Warsame Mohamed Kahiye is an Accounting and Finance Professional and ACCA Part-Qualified candidate working across ERP implementation, financial reporting, reconciliation, budgeting, compliance and internal controls.
+
+---
+
+## 2. Visual direction
+
+### Colour system
+
+| Token       |     Suggested colour | Usage                                 |
+| ----------- | -------------------: | ------------------------------------- |
+| Paper       |            `#F2EFE7` | Main background                       |
+| Ink         |            `#101416` | Main text and dark sections           |
+| Slate       |            `#626A6D` | Secondary text                        |
+| Audit Green |            `#B7EE71` | Statuses, active items and highlights |
+| Soft Green  |            `#DCEBCB` | ACCA and education sections           |
+| Rule        | `rgba(16,20,22,.18)` | Dividers and ledger lines             |
+| White       |            `#FCFCF9` | Forms and light contrast              |
+
+Audit Green should appear in only about 10% of the interface. It is a signal colour, not the main background.
+
+### Typography
+
+Use three typographic roles:
+
+* **Primary sans:** Geist, Inter or Manrope
+* **Editorial serif:** Instrument Serif or Newsreader
+* **Numerical mono:** Geist Mono or IBM Plex Mono
+
+The serif should appear in statements, recommendations and selected headings. Numbers, dates, exam codes and metadata should use the monospace font.
+
+### Shape language
+
+Avoid excessive rounded rectangles.
+
+Use:
+
+* Square or 4–8px corners
+* Thin borders
+* Underlined text actions
+* Circular indicators only for statuses
+* Large whitespace
+* Occasional curved image crop inspired by Agaro, but no more than one or two on the whole page
+
+Do not use shadows except for overlays such as the mobile navigation or admin drawers.
+
+---
+
+## 3. Public website architecture
+
+### Routes
+
+```text
+/
+├── #profile
+├── #experience
+├── #acca
+├── #education
+├── #recommendations
+├── #insights
+└── #contact
+
+/insights
+/insights/[slug]
+/cv
+/admin
+/admin/*
+```
+
+The public site should mostly be a single, carefully composed narrative. Blog articles receive their own routes.
+
+---
+
+## 4. Homepage experience
+
+### 01 — Navigation
+
+A slim fixed header:
+
+```text
+WMK                           Mogadishu · Available
+Profile  Experience  ACCA  Insights        Download CV ↘
+```
+
+On scroll:
+
+* The navigation reduces in height.
+* The active section name changes.
+* A thin horizontal progress line advances across the viewport.
+* “Download CV” remains permanently visible.
+
+Mobile navigation should open as a full-screen typographic index, not a small dropdown.
+
+---
+
+### 02 — Hero
+
+The hero occupies approximately 90–100vh.
+
+```text
+WARSAME
+MOHAMED KAHIYE
+
+Accounting & Finance Professional
+ACCA Part-Qualified
+
+Financial clarity, reliable systems,
+and reporting that decision-makers can trust.
+
+View experience ↘             Download CV ↓
+
+Mogadishu, Somalia       Currently: Financial Management (FM)
+```
+
+The name should be extremely large and partially interact with the viewport edges.
+
+Behind or beside the name, use a subtle animated ledger grid—not a generic finance illustration.
+
+A narrow moving text line can show:
+
+```text
+FINANCIAL REPORTING  ·  ERP SYSTEMS  ·  RECONCILIATION  ·
+BUDGETING  ·  INTERNAL CONTROLS  ·  IFRS  ·  COST CONTROL
+```
+
+Do not use stock-market imagery, coins, calculators, handshakes or generic office photographs.
+
+The first version can work without a portrait. An optional professional portrait can be introduced later as one large editorial image.
+
+---
+
+### 03 — Profile statement
+
+Use an asymmetrical two-column composition.
+
+Left:
+
+```text
+01 / PROFILE
+```
+
+Right:
+
+> I help organisations maintain accurate financial records, improve accounting processes and turn financial information into dependable operational insight.
+
+Below the statement, create a full-width capability index rather than cards:
+
+```text
+01  Financial reporting          Monthly and annual statements
+02  ERP accounting systems       Configuration, migration and support
+03  Reconciliation               Banks, customers and suppliers
+04  Budget control               Tracking, allocation and variance review
+05  Internal controls            Process accuracy and audit readiness
+```
+
+Each row highlights on hover and reveals a short supporting sentence.
+
+---
+
+### 04 — Current role
+
+Use a dark full-width section.
+
+```text
+CURRENT POSITION                                         2025—NOW
+
+Accounting & ERP Specialist
+Hegan Technology
+
+Financial configuration
+Client implementation
+Accounting-module training
+Reporting frameworks
+Data migration
+Process improvement
+```
+
+Instead of placing responsibilities into bullets inside a card, create an expandable ledger.
+
+Selecting a responsibility opens the explanation underneath the row while surrounding content moves naturally.
+
+---
+
+### 05 — Work experience
+
+Use one vertical timeline with a pinned year column.
+
+```text
+2025—NOW      HEGAN TECHNOLOGY
+              Accounting & ERP Specialist
+              [Expand role]
+
+2024—2025     NAPAD
+              Finance Assistant
+              [Expand role]
+```
+
+Expanded content should be grouped into themes:
+
+* Financial operations
+* Reporting and reconciliation
+* ERP systems and client support
+* Compliance and audit readiness
+* Cross-functional collaboration
+
+This makes the experience easier to understand than reproducing every CV bullet unchanged.
+
+---
+
+## 5. ACCA journey
+
+This is the portfolio’s most distinctive section.
+
+The current paper should be presented as:
+
+```text
+PAPER 09 IN WARSAME'S JOURNEY
+
+FINANCIAL
+MANAGEMENT
+
+FM · IN PROGRESS
+```
+
+The current ACCA name is **Financial Management (FM)**, and it belongs to the Applied Skills stage. The interface can include an optional legacy-code field, but the visible primary code should be FM.
+
+### Progress visualisation
+
+Create a horizontal ledger with one entry per paper:
+
+```text
+01  PASSED ━━━ 02  PASSED ━━━ 03  PASSED ━━━ 04  PASSED
+        ...
+08  PASSED ━━━ 09  IN PROGRESS ━━━ 10  PLANNED
+```
+
+Possible statuses:
+
+* Passed
+* In progress
+* Awaiting result
+* Planned
+* Exempted
+* Not started
+
+The exam count must not be hardcoded into the component. The admin controls the order, stage and number of entries so the portfolio can adapt to exemptions or qualification changes.
+
+Selecting an exam may show:
+
+```text
+Financial Management
+Code: FM
+Stage: Applied Skills
+Sitting date: September 2026
+Status: In progress
+Result: Hidden until published
+```
+
+Scores should be optional and private by default.
+
+A large progress percentage can appear in the background, but the exact percentage should be derived from published exam records.
+
+---
+
+## 6. Education and certificates
+
+Use a horizontally scrolling editorial index on desktop and a vertical list on mobile.
+
+```text
+2025—PRESENT
+ACCA Qualification
+Part-Qualified · Skills Level
+
+2025
+ACCA Diploma in Accounting and Business
+Completed
+
+2021—2026
+BSc Accounting and Finance
+Somali National University
+```
+
+Certificates should open in an accessible modal or dedicated detail view.
+
+Each certificate record can include:
+
+* Title
+* Issuer
+* Issue date
+* Credential URL
+* Certificate document
+* Featured status
+* Display order
+
+Do not present every certificate as an isolated card. Use a numbered list with preview details appearing in a side panel.
+
+---
+
+## 7. Recommendations
+
+The section heading should be **Professional Recommendations**, not “Testimonials.”
+
+Display one recommendation at a time as a large editorial quotation:
+
+```text
+“Warsame demonstrates…”
+
+                                             01 / 04
+Name
+Position · Organisation
+```
+
+The current CV contains professional references, but their phone numbers and email addresses should not be published automatically. A recommendation should appear only after the person has approved the public quotation and attribution.
+
+Admin fields:
+
+* Quotation
+* Person’s name
+* Position
+* Organisation
+* Relationship
+* Photo, optional
+* Consent confirmed
+* Featured
+* Display order
+
+---
+
+## 8. Insights and blog
+
+The blog should resemble a finance journal index rather than a grid of article cards.
+
+```text
+INSIGHTS
+
+2026 / 04    Improving bank reconciliation accuracy       6 min
+2026 / 03    ERP implementation mistakes to avoid          8 min
+2026 / 01    Understanding financial controls              5 min
+```
+
+Hovering over a title reveals a short abstract or related visual on the opposite side.
+
+Suggested future categories:
+
+* Financial reporting
+* ERP implementation
+* Internal controls
+* ACCA journey
+* Career development
+* Budgeting and reconciliation
+
+Article pages should use narrow, highly readable editorial typography with a sticky article outline.
+
+---
+
+## 9. Contact experience
+
+Use a full-width split section.
+
+Left:
+
+```text
+LET'S DISCUSS
+ACCURATE FINANCIAL
+OPERATIONS.
+```
+
+Right:
+
+* Name
+* Email
+* Organisation
+* Reason for contact
+* Message
+
+Contact reasons:
+
+* Employment opportunity
+* ERP or accounting systems
+* Finance support
+* Professional networking
+* Other
+
+Submission flow:
+
+1. Validate the form.
+2. Save the message in MongoDB.
+3. Attempt to send the SMTP notification.
+4. Record whether the email succeeded or failed.
+5. Show success to the visitor once the message has been safely stored.
+6. Allow failed notifications to be retried from the admin panel.
+
+This prevents an SMTP failure from losing the inquiry.
+
+---
+
+## 10. Footer
+
+Use an oversized footer rather than a collection of small columns.
+
+```text
+WARSAME
+MOHAMED
+KAHIYE
+
+Accounting & Finance Professional
+Mogadishu, Somalia
+
+Email        LinkedIn        Download CV
+
+Built around accuracy, transparency and continuous learning.
+```
+
+The current year and CV version should be dynamic.
+
+---
+
+# Admin panel
+
+## 11. Admin visual direction
+
+The admin interface should be more functional than the public website, while sharing the same typography and colour system.
+
+Do not make the dashboard a page filled with disconnected metric cards.
+
+Use:
+
+* A persistent left navigation rail
+* Inline metrics separated by vertical rules
+* Dense but readable tables
+* Side drawers for editing
+* Command menu
+* Activity timeline
+* Status strips
+* Clear save and publish states
+
+### Navigation
+
+```text
+Overview
+Site Health
+SEO
+Inbox
+Experience
+ACCA Journey
+Education
+Certificates
+Recommendations
+Insights
+CV Manager
+Settings
+```
+
+---
+
+## 12. Admin overview
+
+Top status strip:
+
+```text
+SITE ONLINE    DATABASE CONNECTED    SMTP HEALTHY    ACTIVE CV v3
+```
+
+Primary metrics:
+
+```text
+12 Published Articles  |  3 Unread Messages  |  92% SEO Complete
+```
+
+Main workspace:
+
+* Left: action queue
+* Right: recent activity
+* Bottom: visitor or inquiry trend
+* Quick-create command in the header
+
+Action queue examples:
+
+```text
+3 unread messages
+2 articles missing descriptions
+1 page missing an OG image
+FM exam entry awaiting an update
+CV file has not been updated in 90 days
+```
+
+---
+
+## 13. Site health
+
+The health screen should report:
+
+* Public site response
+* MongoDB connection
+* SMTP connection
+* Active CV availability
+* Required environment variables
+* Sitemap availability
+* Robots file availability
+* Last successful contact submission
+* Last health check
+* Recent application errors
+
+Use a chronological log rather than green and red cards.
+
+```text
+19:42  Database connection                 Healthy
+19:42  SMTP authentication                 Healthy
+19:41  Active CV endpoint                  Healthy
+18:20  Contact notification                Failed · Retry
+```
+
+---
+
+## 14. SEO manager
+
+Global SEO:
+
+* Site title
+* Title template
+* Default description
+* Canonical domain
+* Default OG image
+* Social profiles
+* Robots behaviour
+* Author information
+
+Page-level SEO:
+
+* SEO title
+* Meta description
+* Canonical URL
+* OG title
+* OG description
+* OG image
+* Index/noindex
+* Structured-data preview
+
+Include:
+
+* Google-style search preview
+* Social-sharing preview
+* Character counters
+* Missing-field warnings
+* SEO completion score
+
+The dashboard’s SEO score should reflect metadata completeness, not promise search-engine ranking.
+
+---
+
+## 15. Inbox
+
+The inbox should use a table and reading pane.
+
+```text
+Unread       Ahmed Ali       Employment Opportunity       2h
+Read         Example Ltd     ERP Implementation            1d
+Archived     —               Professional Networking       4d
+```
+
+Functions:
+
+* Read
+* Mark unread
+* Archive
+* Delete
+* Add internal note
+* Copy email
+* Reply
+* Retry failed notification
+* Filter by reason
+* Search name, email or message
+* Export selected messages
+
+Do not expose administrative notes to the sender.
+
+---
+
+## 16. Content editors
+
+Experience, education, certificates, ACCA exams and recommendations should share one editorial pattern:
+
+* Records on the left
+* Live public-site preview in the centre
+* Edit drawer on the right
+* Drag-and-drop ordering
+* Draft/published toggle
+* Save indicator
+* Last-edited information
+
+Blogs should additionally support:
+
+* Markdown or rich-text body
+* Slug
+* Excerpt
+* Cover media
+* Category
+* Tags
+* Read time
+* Draft/published/scheduled state
+* SEO settings
+
+---
+
+## 17. CV manager
+
+The CV module should provide:
+
+* Upload new version
+* Version label
+* File size
+* Upload date
+* Set as active
+* Previous-version archive
+* Public/private status
+* Download count
+* Replace file without changing the public URL
+
+The public site should always link to one stable route such as `/cv`, while the active file can change in the admin.
+
+---
+
+# Data structure
+
+## 18. MongoDB collections
+
+```text
+users
+profile
+experiences
+education
+certificates
+accaExams
+recommendations
+posts
+inboxMessages
+seoSettings
+siteSettings
+cvVersions
+healthEvents
+activityLogs
+```
+
+### ACCA exam example
+
+```ts
+{
+  title: "Financial Management",
+  code: "FM",
+  legacyCode: "F9",
+  journeyOrder: 9,
+  stage: "Applied Skills",
+  status: "in-progress",
+  sittingDate: "2026-09-11",
+  resultDate: null,
+  score: null,
+  showScore: false,
+  isPublished: true
+}
+```
+
+### Inbox example
+
+```ts
+{
+  name: string,
+  email: string,
+  organisation?: string,
+  reason: string,
+  message: string,
+  status: "unread" | "read" | "archived",
+  emailDelivery: "pending" | "sent" | "failed",
+  internalNotes?: string,
+  createdAt: Date
+}
+```
+
+---
+
+# Motion and interaction
+
+## 19. Framer Motion rules
+
+Use motion to explain hierarchy, not decorate everything.
+
+Recommended effects:
+
+* Text reveals through clipping
+* Section-number transitions
+* Horizontal progress line
+* Pinned year during experience scrolling
+* ACCA path drawing as it enters the viewport
+* Expandable experience rows
+* Quote crossfades
+* Subtle cursor-follow effect on desktop only
+* Page transitions for articles and admin views
+
+Avoid:
+
+* Scroll hijacking
+* Large parallax movement
+* Constant floating objects
+* Animating every paragraph
+* Long loading intros
+* Custom cursor on touch devices
+* Animations that prevent immediate interaction
+
+Timing:
+
+```text
+Micro-interactions       120–180ms
+Row expansion            250–350ms
+Section entrances        400–600ms
+Page transitions         Maximum 600ms
+```
+
+Support `prefers-reduced-motion`. Smooth scrolling should not interfere with keyboard navigation or anchor links.
+
+---
+
+# Technical architecture
+
+## 20. Stack responsibilities
+
+### Next.js
+
+* App Router
+* Public pages
+* Admin interface
+* Route handlers
+* Server-rendered content
+* Metadata generation
+* Sitemap and robots
+* CV download endpoint
+* Health endpoint
+
+### TanStack React Query
+
+Use primarily in the admin for:
+
+* CRUD mutations
+* Optimistic reordering
+* Inbox refreshes
+* Health checks
+* Cache invalidation
+* Draft and publishing actions
+
+Public portfolio content should generally be server-rendered rather than fetched again in the browser.
+
+### MongoDB
+
+* Local Compass-connected database in development
+* Atlas in production
+* Content, inbox, settings and activity records
+* Indexed slugs, statuses, dates and display order
+
+### SMTP
+
+I am treating “smpt” as **SMTP**.
+
+Use it for:
+
+* Contact-form notifications
+* Optional sender confirmation
+* Admin retry
+* Delivery-status logging
+
+Never expose SMTP credentials to client-side code.
+
+### shadcn/ui
+
+Use shadcn for foundations such as:
+
+* Form controls
+* Dialogs
+* Drawers
+* Tables
+* Command palette
+* Dropdowns
+* Toasts
+* Accessible navigation primitives
+
+Restyle the components heavily so the site does not look like a default shadcn dashboard.
+
+### Authentication
+
+Add a secure authentication layer for every `/admin` route.
+
+Requirements:
+
+* One initial administrator
+* Hashed credentials or secure identity provider
+* Protected server mutations
+* Session expiration
+* Rate-limited login
+* No public registration page
+* Activity logging for destructive actions
+
+---
+
+# 21st MCP setup
+
+## 21. Installation for Claude
+
+21st has moved from the older Magic MCP package to the unified 21st MCP and CLI. The old `@21st-dev/magic` package remains mainly as a compatibility layer, so use the newer setup rather than following older Magic tutorials.
+
+Run:
+
+```bash
+npm i -g @21st-dev/cli
+21st login
+21st init --client claude
+21st install-skill
+```
+
+The direct initializer can also be run without a global installation:
+
+```bash
+npx @21st-dev/cli@latest init --client claude
+```
+
+Manual HTTP MCP configuration, when required:
+
+```json
+{
+  "mcpServers": {
+    "21st": {
+      "url": "https://21st.dev/api/mcp",
+      "headers": {
+        "x-api-key": "YOUR_21ST_API_KEY"
+      }
+    }
+  }
+}
+```
+
+Keep the API key outside the repository.
+
+Use 21st to search for foundations such as navigation primitives, command menus, tables, editorial typography and form interactions. It should not decide the overall design or turn the interface into a collection of unrelated community components.
+
+Suggested searches:
+
+```bash
+21st search "editorial portfolio navigation"
+21st search "minimal admin data table"
+21st search "command menu dashboard"
+21st search "animated timeline"
+21st search "accessible contact form"
+```
+
+---
+
+# Claude master prompt
+
+## 22. Paste this into Claude before development
+
+```text
+You are acting as a senior product designer, UX architect and staff-level
+Next.js engineer.
+
+We are creating a personal portfolio for:
+
+Warsame Mohamed Kahiye
+Accounting & Finance Professional
+ACCA Part-Qualified
+Based in Mogadishu, Somalia
+
+The portfolio represents experience in:
+- Financial reporting
+- ERP accounting systems
+- Bank reconciliation
+- Accounts payable and receivable
+- Budget monitoring
+- Internal controls
+- Cost control and variance analysis
+- Audit readiness
+- IFRS-aligned reporting
+- Client support and financial-system training
+
+Warsame is currently progressing through his ninth ACCA paper in his
+personal exam sequence: Financial Management (FM).
+
+TECHNOLOGY:
+- Next.js for frontend and backend
+- TypeScript
+- MongoDB locally through Compass and Atlas in production
+- TanStack React Query
+- Framer Motion
+- shadcn/ui
+- SMTP email
+- 21st MCP
+
+IMPORTANT DESIGN PRINCIPLE:
+Do not design a traditional portfolio consisting of one rounded card after
+another. Do not use a generic SaaS landing-page layout.
+
+DESIGN CONCEPT:
+“The Living Ledger”
+
+Create one continuous editorial canvas inspired by financial ledgers,
+structured reports and modern typography.
+
+Visual characteristics:
+- Warm paper background
+- Deep ink sections
+- Sparse audit-green highlights
+- Large typography
+- Fine ledger lines
+- Monospace dates and numbers
+- Full-width transitions
+- Expandable rows rather than cards
+- Asymmetrical editorial grid
+- Professional but distinctive appearance
+- Excellent mobile layout
+- Accessible contrast and keyboard behaviour
+
+REFERENCE PRINCIPLES:
+- Use Sawad only for typographic confidence and minimalism.
+- Use Artemis only for editorial hierarchy and refined motion.
+- Use Agaro only for continuous storytelling and strong section transitions.
+- Do not reproduce any template.
+- Do not copy their wording, assets or complete layouts.
+
+PUBLIC FEATURES:
+- Hero and professional profile
+- Expertise index
+- Work experience
+- ACCA journey and exam progress
+- Education
+- Certificates
+- Professional recommendations
+- Blog and article pages
+- Contact form
+- Downloadable CV
+- Responsive navigation
+- SEO metadata
+- Structured data
+- Reduced-motion support
+
+ADMIN FEATURES:
+- Protected admin authentication
+- Dashboard
+- Site-health checks
+- SEO metadata manager
+- Blog management
+- Inbox
+- Experience management
+- ACCA exam management
+- Education and certificate management
+- Professional recommendations
+- CV version manager
+- Global site settings
+- Publishing states and activity logs
+
+CONTACT FORM BEHAVIOUR:
+- Validate on the server
+- Save the inquiry in MongoDB
+- Send an SMTP notification
+- Preserve the inquiry when SMTP fails
+- Record the delivery status
+- Allow retrying through the admin
+
+ACCA DATA:
+Do not hardcode the qualification to a fixed number of exams.
+Each exam must have:
+- title
+- current code
+- optional legacy code
+- journey order
+- stage
+- status
+- sitting date
+- result date
+- optional score
+- show-score setting
+- published setting
+
+DESIGN PHASE — DO THIS FIRST:
+1. Inspect the project and available 21st MCP tools.
+2. Produce a sitemap.
+3. Produce desktop and mobile text wireframes.
+4. Define the visual tokens.
+5. Define typography.
+6. Define the spacing and grid system.
+7. Define all component states.
+8. Define the public and admin user flows.
+9. Identify accessibility and performance risks.
+10. Provide a final component inventory and route plan.
+
+Do not write application code during this phase.
+Do not install random UI components.
+Stop after presenting the design specification and wait for approval.
+
+BUILD PHASE — ONLY AFTER APPROVAL:
+- Initialise the Next.js TypeScript application.
+- Configure shadcn/ui.
+- Connect MongoDB.
+- Create protected admin routes.
+- Implement the database models and validation.
+- Implement the public portfolio.
+- Implement the admin modules.
+- Implement SMTP and inbox persistence.
+- Implement CV version management.
+- Implement metadata, sitemap, robots and structured data.
+- Add Framer Motion carefully.
+- Add responsive and reduced-motion behaviour.
+- Add loading, empty, success and error states.
+- Test keyboard navigation.
+- Test mobile layouts.
+- Test contact-form failure scenarios.
+
+Use 21st MCP to find high-quality primitives, but adapt every selected
+component to the Living Ledger design system.
+
+Before creating each major UI section, explain:
+- What information the section communicates
+- Why the selected layout is appropriate
+- How it avoids the conventional card-based portfolio look
+- How it behaves on mobile
+- How it behaves with reduced motion
+```
+
+---
+
+# Approval checklist
+
+The design is ready for development when all of these are approved:
+
+* Living Ledger concept
+* Colour and typography system
+* No-card editorial layout
+* Homepage section order
+* ACCA progress presentation
+* Public CV behaviour
+* Recommendations privacy rules
+* Contact and inbox workflow
+* Admin navigation
+* SEO workflow
+* Mobile navigation
+* Motion intensity
+* Portrait or no-portrait direction
+
+Coding should begin only after this design direction is accepted.

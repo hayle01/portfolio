@@ -12,6 +12,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { RichTextEditor } from "@/components/admin/rich-text-editor";
 import type { Post } from "@/models/types";
 
 function toDateInput(value?: Date | string) {
@@ -31,6 +32,7 @@ export function PostForm({
 }) {
   const [status, setStatus] = useState<Post["status"]>(item?.status ?? "draft");
   const [tags, setTags] = useState(item?.tags.join(", ") ?? "");
+  const [body, setBody] = useState(item?.body ?? "");
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -39,7 +41,7 @@ export function PostForm({
       title: formData.get("title"),
       slug: formData.get("slug"),
       excerpt: formData.get("excerpt"),
-      body: formData.get("body"),
+      body,
       coverImageUrl: formData.get("coverImageUrl") || undefined,
       category: formData.get("category"),
       tags: tags.split(",").map((t) => t.trim()).filter(Boolean),
@@ -67,8 +69,10 @@ export function PostForm({
         <Textarea id="excerpt" name="excerpt" defaultValue={item?.excerpt} rows={2} required />
       </div>
       <div className="flex flex-col gap-2">
-        <Label htmlFor="body">Body (Markdown)</Label>
-        <Textarea id="body" name="body" defaultValue={item?.body} rows={10} required />
+        <Label htmlFor="body-editor">Body</Label>
+        <div id="body-editor">
+          <RichTextEditor content={body} onChange={setBody} />
+        </div>
       </div>
       <div className="flex flex-col gap-2">
         <Label htmlFor="coverImageUrl">Cover image URL</Label>

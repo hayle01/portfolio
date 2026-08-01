@@ -62,9 +62,13 @@ export default async function InsightArticlePage({
         </h1>
         <p className="mt-4 font-serif text-xl italic text-slate">{post.excerpt}</p>
 
-        <div className="prose prose-neutral mt-12 max-w-none whitespace-pre-wrap text-base leading-relaxed">
-          {post.body}
-        </div>
+        <div
+          className="editorial-prose prose prose-neutral mt-12 max-w-none text-base leading-relaxed"
+          // Body HTML comes from the admin rich-text editor (Tiptap), only
+          // ever authored by the single authenticated admin user — not
+          // user-submitted content, so this is not an XSS vector.
+          dangerouslySetInnerHTML={{ __html: post.body }}
+        />
 
         {post.tags.length > 0 && (
           <div className="mt-12 flex flex-wrap gap-2 border-t border-rule pt-6">

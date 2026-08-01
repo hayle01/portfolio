@@ -49,8 +49,16 @@ export async function listInboxMessages(filter: {
   reason?: InboxMessage["reason"];
 } = {}) {
   const col = await collections.inboxMessages();
+  // MongoDB's driver does NOT treat an `undefined`-valued key as "no
+  // constraint" — { status: undefined } matches documents where the field
+  // is literally absent, i.e. none of them. Strip undefined keys so an
+  // unfiltered call (both status and reason omitted) actually returns
+  // everything instead of nothing.
+  const cleanFilter = Object.fromEntries(
+    Object.entries(filter).filter(([, value]) => value !== undefined)
+  );
   const docs = await col
-    .find({ ...filter })
+    .find(cleanFilter)
     .sort({ createdAt: -1 })
     .toArray();
   return serializeDocs(docs);

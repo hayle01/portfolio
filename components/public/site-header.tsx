@@ -5,11 +5,15 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+// Absolute path + hash ("/#experience"), not a bare "#experience" — these
+// sections only exist on the homepage. A bare hash on any other route
+// (an article, /insights, /cv, /contact) just appends the fragment to
+// whatever URL you're already on instead of navigating home first.
 const NAV_LINKS = [
-  { href: "#profile", label: "Profile" },
-  { href: "#experience", label: "Experience" },
-  { href: "#acca", label: "ACCA" },
-  { href: "#insights", label: "Insights" },
+  { href: "/#profile", label: "Profile" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#acca", label: "ACCA" },
+  { href: "/#insights", label: "Insights" },
 ];
 
 const SECTION_IDS = ["profile", "experience", "acca", "education", "recommendations", "insights", "contact"];
@@ -82,19 +86,22 @@ export function SiteHeader() {
           </div>
 
           <nav className="hidden items-center gap-6 md:flex" aria-label="Section navigation">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  "font-mono text-xs uppercase tracking-widest text-slate transition-colors hover:text-ink",
-                  activeSection === link.href.slice(1) && "text-ink"
-                )}
-                aria-current={activeSection === link.href.slice(1) ? "true" : undefined}
-              >
-                {link.label}
-              </a>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const sectionId = link.href.split("#")[1];
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={cn(
+                    "font-mono text-xs uppercase tracking-widest text-slate transition-colors hover:text-ink",
+                    activeSection === sectionId && "text-ink"
+                  )}
+                  aria-current={activeSection === sectionId ? "true" : undefined}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
             <Link
               href="/cv"
               className="rounded-md border border-ink px-4 py-2 font-mono text-xs uppercase tracking-widest hover:bg-ink hover:text-paper"
@@ -144,14 +151,14 @@ export function SiteHeader() {
           </div>
           <nav className="flex flex-1 flex-col items-start justify-center gap-6 px-8" aria-label="Mobile navigation">
             {NAV_LINKS.map((link) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
                 className="font-serif text-4xl italic"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
             <Link href="/cv" onClick={() => setMenuOpen(false)} className="font-mono text-sm uppercase tracking-widest text-audit-green">
               Download CV
